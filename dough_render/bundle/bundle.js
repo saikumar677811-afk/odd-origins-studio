@@ -106228,12 +106228,12 @@ const Pendant = ({ p, c = "#2f6f73" }) => /* @__PURE__ */ (0,jsx_runtime.jsxs)("
 ] });
 const DX = [0.12, 0.56];
 const TBL = [0.1, 0.52, -1.35];
-const YEL = "#f8b400", COLS = ["#f03e50", "#f8b400", "#3fa7f0", "#5cc84a"];
+const YEL = "#eaa400", COLS = ["#e8364a", "#eaa400", "#3fa7f0", "#5cc84a"];
 const doughM = (c) => {
   const k = "dgh" + c;
   let m = MAT.get(k);
   if (!m) {
-    m = new MeshStandardMaterial({ color: c, roughness: 0.55, emissive: c, emissiveIntensity: 0.05, envMapIntensity: 0.35 });
+    m = new MeshStandardMaterial({ color: c, roughness: 0.8, emissive: c, emissiveIntensity: 0.1, envMapIntensity: 0.15 });
     MAT.set(k, m);
   }
   return m;
@@ -106395,9 +106395,9 @@ const Win = ({ p, w = 1.1, h = 1.3, c = "#f4ead6", sky, snow }) => /* @__PURE__ 
   [-w / 2 - 0.02, 0, w / 2 + 0.02].map((x) => /* @__PURE__ */ (0,jsx_runtime.jsx)(Bx, { c, p: [x, 0, 0.03], s: [x ? 0.09 : 0.05, h + 0.14, 0.06] }, x)),
   [-h / 2 - 0.03, 0, h / 2 + 0.03].map((y) => /* @__PURE__ */ (0,jsx_runtime.jsx)(Bx, { c, p: [0, y, 0.03], s: [w + 0.16, y ? 0.09 : 0.05, y ? 0.07 : 0.05] }, y))
 ] });
-const Puff = ({ t, p, k }) => /* @__PURE__ */ (0,jsx_runtime.jsx)("group", { children: Array.from({ length: 12 }, (_, i) => {
-  const u = (t * 0.75 + i / 12) % 1;
-  return /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { geometry: SPH, material: cmk(i % 2 ? "#3a3234" : "#51474a", "plaster"), position: [p[0] - u * (0.7 + 1.1 * props_rnd(i)), p[1] + u * 1.15 + 0.1 * Math.sin(i), p[2] + 0.35 * props_rnd(i + 4)], scale: (0.05 + 0.15 * u) * k * (u > 0.6 ? (1 - u) * 2.5 : 1) }, i);
+const Puff = ({ t, p, k }) => /* @__PURE__ */ (0,jsx_runtime.jsx)("group", { children: Array.from({ length: 34 }, (_, i) => {
+  const u = (t * 0.75 + i / 34) % 1;
+  return /* @__PURE__ */ (0,jsx_runtime.jsx)("mesh", { geometry: SPH, material: cmk(i % 2 ? "#3a3234" : "#51474a", "plaster"), position: [p[0] - u * (0.7 + 1.1 * props_rnd(i)), p[1] + u * 1.15 + 0.1 * Math.sin(i), p[2] + 0.35 * props_rnd(i + 4)], scale: (0.07 + 0.17 * u) * k * (u > 0.6 ? (1 - u) * 2.5 : 1) }, i);
 }) });
 const Home = ({ fx }) => {
   const wall = tmk("hmw", stripes("hmw", "#f7e6c6", "#f0b79c", [5, 2]), "plaster"), floor = tmk("hmf", planks("hmf", "#a8703f", "#8a5630", [3, 4], false), "wood"), sv = fx.stove, rd = fx.rad;
@@ -106712,7 +106712,6 @@ function stage(f) {
   const first = (y, acts, gaze, z = -2.62) => {
     fx.soot = 1;
     fx.stove = 1;
-    fx.puff = 0.7;
     fx.stripes = [[DX[0], DX[1], y]];
     fx.dough = [{ p: [mid, y, WZ + 0.05], r: 0.26, sq: 0.12 + 0.08 * Math.sin(t * 9), rot: -y * 3.4 }];
     if (z < -2.5) fx.stool = [mid - 0.66, 0, z];
@@ -106722,7 +106721,7 @@ function stage(f) {
     case "hook": {
       const e = F(SHOT_REAL.turn), pd = w("hook", "play-doh") - 4;
       const y = Y0 - 0.34 * stage_ease(k01(f, 0, e)) + 0.03 * Math.sin(f * 0.42) * k01(f, 3, 12);
-      first(y, [[-20, "reach", "smirk"], [pd, "reach", "grin"]], f < pd ? [mid, y, -2.9] : "cam");
+      first(y, [[-20, "reach", "surprised"], [pd, "reach", "grin"]], f < pd ? [mid, y, -2.9] : "cam");
       break;
     }
     case "turn": {
@@ -106746,7 +106745,6 @@ function stage(f) {
       const a = F(SHOT_REAL.roll), e = F(SHOT_REAL.coal), off = w("roll", "came") - 3, X = [[-1.05, -0.62], [-0.56, -0.13], [-0.07, 0.36], [0.42, 0.85]], n = 4, L = (off - a) / n;
       fx.soot = 1;
       fx.stove = 1;
-      fx.puff = 0.35;
       const i = Math.max(0, Math.min(n - 1, Math.floor((f - a) / L))), u = k01(f, a + i * L, a + (i + 1) * L), dn = i % 2 === 0, y = f >= off ? 0.75 : dn ? 2.2 - 1.45 * stage_ease(u) : 0.75 + 1.45 * stage_ease(u);
       X.forEach(([p, q], j) => {
         if (j < i || f >= off) fx.stripes.push([p, q, 0.55]);
@@ -106871,7 +106869,7 @@ function stage(f) {
         push("kidmina", mv(f, [1.9, 0, -1.5], [0.82, 0, -1.8], a, h + 14), [[a, "run", "surprised"], [h + 14, "laugh", "grin"]], { gaze: [0.35, 1.6, -3.1] });
       } else {
         const u = k01(f, F(stage_BK), F(END_REAL) - 1), y = Y0 + 0.3 * (1 - stage_ease(u));
-        first(y, [[F(stage_BK) - 20, "reach", "grin"], [F(stage_BK) + 14, "reach", "smirk"]], f < F(stage_BK) + 20 ? "cam" : [mid, y, -2.9]);
+        first(y, [[F(stage_BK) - 20, "reach", "grin"], [F(stage_BK) + 14, "reach", "surprised"]], f < F(stage_BK) + 20 ? "cam" : [mid, y, -2.9]);
       }
       break;
     }
@@ -133867,7 +133865,7 @@ addSequenceStackTraces(Folder);
 /******/ 	
 /******/ 	/* webpack/runtime/getFullHash */
 /******/ 	(() => {
-/******/ 		__webpack_require__.h = () => ("5170fda87036cd2b")
+/******/ 		__webpack_require__.h = () => ("e3c4198989a15f88")
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/global */
