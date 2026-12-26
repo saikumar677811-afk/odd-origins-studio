@@ -1,4 +1,4 @@
-name: render pringles
+name: render dough
 on: workflow_dispatch
 jobs:
   render:
@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        include: [{"part": 1, "start": 0, "end": 100}, {"part": 2, "start": 101, "end": 201}, {"part": 3, "start": 202, "end": 302}, {"part": 4, "start": 303, "end": 403}, {"part": 5, "start": 404, "end": 504}, {"part": 6, "start": 505, "end": 605}, {"part": 7, "start": 606, "end": 706}, {"part": 8, "start": 707, "end": 807}, {"part": 9, "start": 808, "end": 908}, {"part": 10, "start": 909, "end": 1009}, {"part": 11, "start": 1010, "end": 1110}, {"part": 12, "start": 1111, "end": 1211}, {"part": 13, "start": 1212, "end": 1312}, {"part": 14, "start": 1313, "end": 1413}, {"part": 15, "start": 1414, "end": 1514}, {"part": 16, "start": 1515, "end": 1615}, {"part": 17, "start": 1616, "end": 1716}, {"part": 18, "start": 1717, "end": 1817}, {"part": 19, "start": 1818, "end": 1918}, {"part": 20, "start": 1919, "end": 2013}]
+        include: [{"part": 1, "start": 0, "end": 110}, {"part": 2, "start": 111, "end": 221}, {"part": 3, "start": 222, "end": 332}, {"part": 4, "start": 333, "end": 443}, {"part": 5, "start": 444, "end": 554}, {"part": 6, "start": 555, "end": 665}, {"part": 7, "start": 666, "end": 776}, {"part": 8, "start": 777, "end": 887}, {"part": 9, "start": 888, "end": 998}, {"part": 10, "start": 999, "end": 1109}, {"part": 11, "start": 1110, "end": 1220}, {"part": 12, "start": 1221, "end": 1331}, {"part": 13, "start": 1332, "end": 1442}, {"part": 14, "start": 1443, "end": 1553}, {"part": 15, "start": 1554, "end": 1664}, {"part": 16, "start": 1665, "end": 1775}, {"part": 17, "start": 1776, "end": 1886}, {"part": 18, "start": 1887, "end": 1997}, {"part": 19, "start": 1998, "end": 2108}, {"part": 20, "start": 2109, "end": 2206}]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,16 +20,16 @@ jobs:
           sudo apt-get -qq install -y libasound2t64 >/dev/null || sudo apt-get -qq install -y libasound2 >/dev/null
           pip install -q numpy pillow
       - name: remotion
-        working-directory: pringles_render
+        working-directory: dough_render
         run: npm install --no-audit --no-fund --loglevel=error && npx remotion browser ensure
       - name: render part ${{ matrix.part }}
-        working-directory: pringles_render
+        working-directory: dough_render
         run: python3 render_part.py ${{ matrix.part }} ${{ matrix.start }} ${{ matrix.end }} ../out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pringles_part${{ matrix.part }}
+          name: dough_part${{ matrix.part }}
           path: |
-            out/pringles_part${{ matrix.part }}.mp4
+            out/dough_part${{ matrix.part }}.mp4
             out/frames_part${{ matrix.part }}/
           retention-days: 3
