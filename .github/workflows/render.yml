@@ -1,4 +1,4 @@
-name: render street
+name: render lizzie
 on: workflow_dispatch
 jobs:
   render:
@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        include: [{"part": 1, "start": 0, "end": 71}, {"part": 2, "start": 72, "end": 143}, {"part": 3, "start": 144, "end": 215}, {"part": 4, "start": 216, "end": 287}, {"part": 5, "start": 288, "end": 359}, {"part": 6, "start": 360, "end": 431}, {"part": 7, "start": 432, "end": 503}, {"part": 8, "start": 504, "end": 575}, {"part": 9, "start": 576, "end": 647}, {"part": 10, "start": 648, "end": 719}]
+        include: [{"part": 1, "start": 0, "end": 115}, {"part": 2, "start": 116, "end": 231}, {"part": 3, "start": 232, "end": 347}, {"part": 4, "start": 348, "end": 463}, {"part": 5, "start": 464, "end": 579}, {"part": 6, "start": 580, "end": 695}, {"part": 7, "start": 696, "end": 811}, {"part": 8, "start": 812, "end": 927}, {"part": 9, "start": 928, "end": 1043}, {"part": 10, "start": 1044, "end": 1159}, {"part": 11, "start": 1160, "end": 1275}, {"part": 12, "start": 1276, "end": 1391}, {"part": 13, "start": 1392, "end": 1507}, {"part": 14, "start": 1508, "end": 1623}, {"part": 15, "start": 1624, "end": 1739}, {"part": 16, "start": 1740, "end": 1855}, {"part": 17, "start": 1856, "end": 1971}, {"part": 18, "start": 1972, "end": 2087}, {"part": 19, "start": 2088, "end": 2203}, {"part": 20, "start": 2204, "end": 2312}]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,16 +20,16 @@ jobs:
           sudo apt-get -qq install -y libasound2t64 >/dev/null || sudo apt-get -qq install -y libasound2 >/dev/null
           pip install -q numpy pillow
       - name: remotion
-        working-directory: street_render
+        working-directory: lizzie_render
         run: npm install --no-audit --no-fund --loglevel=error && npx remotion browser ensure
       - name: render part ${{ matrix.part }}
-        working-directory: street_render
+        working-directory: lizzie_render
         run: python3 render_part.py ${{ matrix.part }} ${{ matrix.start }} ${{ matrix.end }} ../out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: street_part${{ matrix.part }}
+          name: lizzie_part${{ matrix.part }}
           path: |
-            out/street_part${{ matrix.part }}.mp4
+            out/lizzie_part${{ matrix.part }}.mp4
             out/frames_part${{ matrix.part }}/
           retention-days: 3
