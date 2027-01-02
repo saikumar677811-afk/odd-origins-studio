@@ -107001,7 +107001,7 @@ const Character3 = ({ c, f, cam, vel, past = [] }) => {
     return /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { position: [sx, (SK.SY + 0.045) * p.tsy + p.sh, sz + shift], rotation: [th, 0, s * a[0]], children: [
       /* @__PURE__ */ (0,jsx_runtime.jsx)(char3d_S, { g: limb(U, aw * 1.12, aw), m: sleeve, s: 1 }),
       /* @__PURE__ */ (0,jsx_runtime.jsxs)("group", { position: [0, -U, 0], rotation: [0, 0, s * a[1]], children: [
-        /* @__PURE__ */ (0,jsx_runtime.jsx)(char3d_S, { g: limb(F, aw, aw * 0.84), m: fore, s: 1 }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(char3d_S, { g: fore === skin && sleeve !== skin ? limb(F, aw * 0.9, aw * 0.82) : limb(F, aw, aw * 0.84), m: fore, s: 1 }),
         fore !== skin && /* @__PURE__ */ (0,jsx_runtime.jsx)(char3d_S, { g: CYLG, m: cloth(L.outfit === "suit" ? L.second : L.main), p: [0, -F + 0.012, 0], s: [aw * 1.02, 0.026, aw * 1.02] }),
         /* @__PURE__ */ (0,jsx_runtime.jsx)("group", { position: [0, -F, 0], rotation: [0, 0, s * a[2]], children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Hand, { k: hand, m: skin, s }) })
       ] })
@@ -110394,8 +110394,8 @@ const SFX = [
   cue(t("board", "rent") + 0.05, "coins", "rent", 0.2),
   cue(t("board", "jail") + 0.12, "impact", "bars", 0.24),
   cue(SHOT_REAL.patent, "swish", "paper", 0.2),
-  cue(t("patent", "patent") + 0.15, "chime_up", "hers", 0.2),
-  cue(SHOT_REAL.copy - sfx_W, "whoosh", "houses", 0.22),
+  cue(t("patent", "patent") - 0.02, "chime_up", "hers", 0.2),
+  cue(SHOT_REAL.copy - sfx_W - 0.12, "whoosh", "houses", 0.22),
   cue(SHOT_REAL.copy + 0.55, "pop_soft", "hand", 0.2),
   cue(SHOT_REAL.copy + 1.1, "pop_soft", "to hand", 0.2),
   cue(t("sat", "down") + 0.15, "thud", "sits", 0.2),
@@ -110411,7 +110411,7 @@ const SFX = [
   cue(t("press", "changed") + 0.3, "chime_down", "gone", 0.2),
   cue(SHOT_REAL.prof - sfx_W, "whoosh", "archive", 0.28),
   cue(t("prof", "dug") + 0.25, "swish", "papers", 0.2),
-  cue(t("prof", "found") - 0.1, "riser", "a name", 0.2),
+  cue(t("prof", "found") - 1.15, "riser", "a name", 0.2),
   cue(SHOT_REAL.name + 0.75, "chime_up", "her name", 0.26)
 ];
 
@@ -134340,7 +134340,7 @@ addSequenceStackTraces(Folder);
 /******/ 	
 /******/ 	/* webpack/runtime/getFullHash */
 /******/ 	(() => {
-/******/ 		__webpack_require__.h = () => ("6c65ce181203f938")
+/******/ 		__webpack_require__.h = () => ("fa5e3515ebc5e9f8")
 /******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/global */
